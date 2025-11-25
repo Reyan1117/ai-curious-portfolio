@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reyan | AI Curious</title>
+    <style>
+        /* 1. RESET & BASICS */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        body {
+            /* GLOBAL WALLPAPER: Gradient fixed to the screen */
+            background: radial-gradient(circle at center, #1F425E 0%, #082C44 100%);
+            background-attachment: fixed; /* Keeps gradient steady while scrolling */
+            color: white;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* 2. NAVBAR */
+        nav {
+            width: 90%;
+            max-width: 1000px;
+            margin-top: 20px;
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 50px;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+        }
+
+        .brand { font-size: 1.2rem; font-weight: 800; letter-spacing: 1px; }
+        .nav-links { display: flex; gap: 30px; }
+        .nav-links a { text-decoration: none; color: #ccc; font-size: 0.9rem; font-weight: 500; transition: color 0.3s; }
+        .nav-links a:hover { color: white; }
+
+        .cta-btn {
+            background-color: #D4FF00;
+            color: black;
+            padding: 10px 24px;
+            border-radius: 30px;
+            font-weight: 700;
+            text-decoration: none;
+            box-shadow: 0 0 15px rgba(212, 255, 0, 0.4);
+            transition: transform 0.2s;
+        }
+        .cta-btn:hover { transform: scale(1.05); }
+
+        /* 3. HERO SECTION (Transparent to show Body Gradient) */
+        .hero {
+            background: transparent; /* Changed from solid gradient to transparent */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            padding-bottom: 0; 
+            width: 100%;
+            /* Removed border-bottom for seamless look, or keep it if you want a line */
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            z-index: 1;
+        }
+
+        /* Rings */
+        .ring {
+            position: absolute;
+            border: 2px solid rgba(135, 206, 235, 0.7);
+            box-shadow: 0 0 20px rgba(135, 206, 235, 0.6), inset 0 0 20px rgba(135, 206, 235, 0.6);
+            border-radius: 50%;
+            z-index: 0;
+            left: 50%;
+            top: 65%;
+            transform: translate(-50%, -50%);
+        }
+        .r1 { width: 400px; height: 400px; }
+        .r2 { width: 700px; height: 700px; }
+
+        .hero-text { text-align: center; z-index: 10; margin-bottom: 40px; margin-top: 50px; }
+
+        h1 {
+                    font-size: clamp(2.5rem, 5vw, 4rem);
+                    font-weight: 800;
+                    margin-bottom: 10px;
+                    background: linear-gradient(to bottom, #ffffff, #a1a1a1);
+                    -webkit-background-clip: text;
+                    background-clip: text;
+                    -webkit-text-fill-color: transparent;
+                }
+
+        p.subtitle { font-size: 1.2rem; color: #aabbc9; }
+
+        /* Visual Container */
+        .visual-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            height: 500px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end; 
+            margin-bottom: -1px;
+        }
+
+        .avatar {
+            height: 450px;
+            z-index: 5;
+            filter: drop-shadow(0 0 20px rgba(31, 66, 94, 0.8));
+            border-radius: 20px;
+            display: block; 
+        }
+
+        /* Floating Cards */
+        .card {
+            position: absolute;
+            background: rgba(12, 24, 34, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 15px 25px;
+            border-radius: 40px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            z-index: 6;
+            transition: transform 0.3s;
+        }
+        .card:hover { transform: translateY(-5px); border-color: rgba(255, 255, 255, 0.3); }
+        .card span { font-weight: 600; font-size: 1rem; color: white; }
+        
+        .icon-circle { width: 30px; height: 30px; background: linear-gradient(45deg, #1F425E, #3a6b8f); border-radius: 50%; }
+
+        .c-top-left { top: 20%; left: 10%; }
+        .c-bottom-left { bottom: 20%; left: 5%; }
+        .c-top-right { top: 20%; right: 10%; }
+        .c-bottom-right { bottom: 20%; right: 5%; }
+
+        /* 4. FAQ SECTION (Translucent Black Layer) */
+        .faq-section {
+            /* CHANGED: 70% opacity black + Blur */
+            background-color: rgba(0, 0, 0, 0.7); 
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px); /* Safari support */
+            
+            width: 100%;
+            padding: 80px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            z-index: 20; 
+            
+            /* Slight top border to define the glass edge */
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .faq-container-width { width: 100%; max-width: 800px; }
+
+        .faq-title {
+            text-align: center;
+            font-size: clamp(2rem, 4vw, 3rem);
+            margin-bottom: 50px;
+            color: #D4FF00;
+            text-transform: uppercase;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-shadow: 0 0 20px rgba(212, 255, 0, 0.3);
+        }
+
+        .faq-item {
+            margin-bottom: 15px;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            /* Questions are slightly lighter glass */
+            background: rgba(255, 255, 255, 0.05); 
+            backdrop-filter: blur(5px);
+        }
+
+        .faq-question {
+            background: transparent;
+            color: #eee;
+            cursor: pointer;
+            padding: 20px 25px;
+            width: 100%;
+            text-align: left;
+            border: none;
+            outline: none;
+            font-size: 1rem;
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.3s;
+            text-transform: uppercase;
+        }
+        .faq-question:hover { background: rgba(255, 255, 255, 0.05); }
+
+        .icon { font-size: 1.5rem; font-weight: 400; color: #888; }
+
+        .faq-answer {
+            padding: 0 25px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+            background: rgba(0, 0, 0, 0.4);
+        }
+        .faq-answer p { padding: 20px 0; color: #bbb; line-height: 1.6; font-size: 0.95rem; }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            .visual-container { width: 100%; height: 400px; }
+            .avatar { height: 100%; }
+            nav { display: none; }
+            .c-top-left { top: 10%; left: 0%; }
+            .c-bottom-left { bottom: 10%; left: -5%; }
+            .c-top-right { top: 10%; right: 0%; }
+            .c-bottom-right { bottom: 10%; right: -5%; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- HERO SECTION (Blue) -->
+    <div class="hero">
+        <div class="ring r1"></div>
+        <div class="ring r2"></div>
+
+        <nav>
+            <div class="brand">REYAN</div>
+            <div class="nav-links">
+                <a href="#">What I learn</a>
+                <a href="#">Rules</a>
+                <a href="#">Resources</a>
+            </div>
+            <a href="#" class="cta-btn">Cult!</a>
+        </nav>
+
+        <div class="hero-text">
+            <h1>FREAKIN AI CYBORG</h1>
+            <p class="subtitle">Create the thing you wish existed!</p>
+        </div>
+
+        <div class="visual-container">
+            <div class="card c-top-left"><div class="icon-circle"></div><span>GitHub</span></div>
+            <div class="card c-bottom-left"><div class="icon-circle"></div><span>AI GUY!</span></div>
+            
+            <!-- Replace with your image file -->
+            <img src="whiteconor.png" alt="Reyan" class="avatar">
+
+            <div class="card c-top-right"><div class="icon-circle"></div><span>ASK ME?</span></div>
+            <div class="card c-bottom-right"><div class="icon-circle"></div><span>Curious</span></div>
+        </div>
+    </div>
+
+    <!-- FAQ SECTION (Black) -->
+    <div class="faq-section">
+        <div class="faq-container-width">
+            <h2 class="faq-title">Got Questions?</h2>
+            
+            <div class="faq-item">
+                <button class="faq-question">WHAT TECH STACK DO YOU USE?<span class="icon">+</span></button>
+                <div class="faq-answer"><p>I build with React, Node.js, and Python. For AI integrations, I use OpenAI API and LangChain.</p></div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question">ARE YOU OPEN TO FREELANCE?<span class="icon">+</span></button>
+                <div class="faq-answer"><p>Yes. I am currently accepting new projects for Q1 2025. Hit the "Hire Me" button to chat.</p></div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question">DO YOU DO UI/UX DESIGN?<span class="icon">+</span></button>
+                <div class="faq-answer"><p>Absolutely. I believe code is useless if it doesn't look beautiful. I use Figma for all my designs.</p></div>
+            </div>
+
+             <div class="faq-item">
+                <button class="faq-question">HOW LONG DOES A PROJECT TAKE?<span class="icon">+</span></button>
+                <div class="faq-answer"><p>It depends on the scope. A landing page takes 3-5 days. A full web app takes 2-4 weeks.</p></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const acc = document.getElementsByClassName("faq-question");
+        for (let i = 0; i < acc.length; i++) {
+            acc[i].addEventListener("click", function() {
+                this.classList.toggle("active");
+                const panel = this.nextElementSibling;
+                const icon = this.querySelector('.icon');
+                if (panel.style.maxHeight) { 
+                    panel.style.maxHeight = null; 
+                    icon.textContent = "+"; 
+                } else { 
+                    panel.style.maxHeight = panel.scrollHeight + "px"; 
+                    icon.textContent = "-"; 
+                } 
+            });
+        }
+    </script>
+
+</body>
+</html>
